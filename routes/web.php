@@ -7,7 +7,6 @@ use App\Http\Middleware\RequireStaff;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('api')->group(function () {
-    Route::get('/health', fn () => response()->json(['status' => 'ok']));
     Route::get('/session', [StaffController::class, 'session']);
     Route::post('/pengesahan/hantar', [EmailVerificationController::class, 'send'])->middleware('throttle:8,60,otp-send');
     Route::post('/pengesahan/sah', [EmailVerificationController::class, 'verify'])->middleware('throttle:20,10,otp-verify');

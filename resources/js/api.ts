@@ -24,13 +24,12 @@ async function send<T>(path: string, options: RequestInit = {}): Promise<T> {
     });
     const data = await response.json().catch(() => null);
     if (!response.ok || !data) {
-        const message = response.status === 429
-            ? 'Terlalu banyak percubaan. Sila cuba lagi kemudian.'
-            : response.status === 401
-                ? 'Sila log masuk sebagai petugas.'
-            : response.status >= 500
-                ? (response.status === 503 ? data?.message : undefined)
-                : data?.message;
+        const statusMessages: Record<number, string> = {
+            401: 'Sila log masuk sebagai petugas.',
+            429: 'Terlalu banyak percubaan. Sila cuba lagi kemudian.',
+        };
+        const message = statusMessages[response.status]
+            ?? (response.status < 500 || response.status === 503 ? data?.message : undefined);
         throw new ApiError(response.status, message || 'Perkhidmatan tidak dapat dihubungi. Sila cuba lagi.', data?.errors);
     }
     return data as T;
