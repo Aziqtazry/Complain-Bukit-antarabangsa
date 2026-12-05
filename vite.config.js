@@ -17,6 +17,7 @@ export default defineConfig({
             deny: [
                 '.env', '.env.*', '*.{crt,pem,key,sqlite,sqlite3,db,log,dpapi}',
                 '**/.git/**', '**/.vercel/**', '**/storage/**', '**/vendor/**',
+                '**/supabase/.temp/**',
             ],
         },
     },

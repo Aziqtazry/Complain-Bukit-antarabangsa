@@ -7,3 +7,4 @@
 /tests
 /database/*.sqlite
 /storage/logs/*
+/supabase/.temp/
