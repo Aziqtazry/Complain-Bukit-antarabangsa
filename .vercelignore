@@ -1,0 +1,9 @@
+/.env*
+/.git
+/.vercel
+/dist
+/node_modules
+/vendor
+/tests
+/database/*.sqlite
+/storage/logs/*
