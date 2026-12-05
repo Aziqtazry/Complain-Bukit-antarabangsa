@@ -54,6 +54,10 @@ php artisan staff:create petugas@contoh.com --temporary
 
 Log masuk petugas berada di `/petugas`. Semak penghantaran kod dengan alamat yang anda kawal, hantar aduan ujian dan pastikan status yang dikemas kini oleh petugas muncul dalam semakan penduduk.
 
+### Peranan pangkalan data pelayan
+
+Untuk memberikan akses terhad kepada aplikasi, cipta peranan log masuk PostgreSQL bernama `bukit_portal` dengan kata laluan unik melalui sambungan pemilik projek. Selepas menjalankan migrasi, jalankan SQL dalam `database/supabase/runtime-role.sql` melalui sambungan pemilik. Gunakan `bukit_portal.PROJECT_REF` sebagai nama pengguna Transaction pooler dalam `DB_URL` Vercel. Jalankan migrasi dan cipta akaun petugas menggunakan sambungan pemilik projek.
+
 ## Kawalan akses
 
 - Satu kod memberi akses kepada satu aduan. Kod sah selama 10 minit dengan maksimum lima percubaan. Penghantaran kod dihadkan mengikut alamat, IP dan had keseluruhan.
