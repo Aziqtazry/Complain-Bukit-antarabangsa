@@ -11,6 +11,14 @@ const proxy = {
 export default defineConfig({
     plugins: [react()],
     publicDir: false,
-    server: { proxy },
+    server: {
+        proxy,
+        fs: {
+            deny: [
+                '.env', '.env.*', '*.{crt,pem,key,sqlite,sqlite3,db,log,dpapi}',
+                '**/.git/**', '**/.vercel/**', '**/storage/**', '**/vendor/**',
+            ],
+        },
+    },
     preview: { proxy },
 });
