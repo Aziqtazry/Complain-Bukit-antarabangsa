@@ -15,6 +15,9 @@ if (getenv('VERCEL') === '1') {
         $_ENV[$key] = '/tmp/bukit-antarabangsa-'.$cache.'.php';
     }
     $_ENV['VIEW_COMPILED_PATH'] = '/tmp';
+
+    // Keep /api in Laravel's route path when Vercel rewrites to this function.
+    $_SERVER['SCRIPT_NAME'] = '/index.php';
 }
 
 require __DIR__.'/../public/index.php';
