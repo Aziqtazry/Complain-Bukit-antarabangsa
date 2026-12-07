@@ -14,7 +14,8 @@ export function Resident() {
 
     return <>
         <section className="hero" aria-labelledby="hero-title">
-            <div className="container hero-grid">
+            <img className="hero-picture" src={streetscape} alt="" width="1280" height="882" fetchPriority="high" />
+            <div className="container hero-content">
                 <div className="hero-copy">
                     <p className="hero-label"><MapPin weight="fill" size={17} /> Portal aduan komuniti</p>
                     <h1 id="hero-title">Aduan warga<br /><span>Bukit Antarabangsa</span></h1>
@@ -23,9 +24,6 @@ export function Resident() {
                         <a className="button yellow" href="#aduan"><Plus weight="bold" /> Buat aduan</a>
                         <a className="button white-outline" href="#semak"><MagnifyingGlass weight="bold" /> Semak status</a>
                     </div>
-                </div>
-                <div className="hero-picture">
-                    <img src={streetscape} alt="" width="1280" height="882" fetchPriority="high" />
                 </div>
             </div>
         </section>
